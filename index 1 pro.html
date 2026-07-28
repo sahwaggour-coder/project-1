@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Craftsmanship | Portfolio</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS Variables matching design guidelines */
+    :root {
+      --bg-color: #F2F0EA;
+      --card-bg: #FFFFFF;
+      --text-main: #2B2B2B;
+      --primary-color: #AS956F; /* Mocha Mousse */
+      --secondary-color: #A0D4E0; /* Ethereal Blue */
+      --border-color: #E0DDD5;
+      --transition-speed: 0.3s;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #1E1E1E;
+      --card-bg: #2A2A2A;
+      --text-main: #F2F0EA;
+      --border-color: #3D3D3D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    /* Mobile First Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--secondary-color), var(--bg-color));
+      padding: 2.5rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    /* Card Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: transform var(--transition-speed);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-btn {
+      margin-top: 1rem;
+      background-color: var(--text-main);
+      color: var(--bg-color);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Contact Form Section */
+    .contact-form {
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background: var(--bg-color);
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--card-bg);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: auto;
+    }
+
+    /* Responsive Breakpoints (Mobile First Strategy) */
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        grid-template-columns: 2fr 1fr;
+      }
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">DecodeLabs</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-btn" id="themeToggle">🌓 Toggle Dark</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Architecting for the Web</h1>
+      <p>Building responsive, accessible, and clean digital experiences from the ground up.</p>
+    </section>
+
+    <!-- Main Content Area -->
+    <section class="grid" id="services">
+      <article class="card">
+        <h3>Semantic HTML5</h3>
+        <p>Structuring clean landmarks and reliable accessibility features for all user platforms.</p>
+        <button class="card-btn" onclick="showMessage('Semantic HTML5')">Learn More</button>
+      </article>
+
+      <article class="card">
+        <h3>Responsive CSS3</h3>
+        <p>Combining CSS Grid, Flexbox, and fluid typography for seamless viewing across devices.</p>
+        <button class="card-btn" onclick="showMessage('Responsive CSS3')">Learn More</button>
+      </article>
+
+      <article class="card">
+        <h3>Vanilla JavaScript</h3>
+        <p>Creating interactive state management and dynamic UI features without heavy frameworks.</p>
+        <button class="card-btn" onclick="showMessage('Vanilla JS')">Learn More</button>
+      </article>
+
+      <article class="card">
+        <h3>Accessibility & UX</h3>
+        <p>Focusing on WCAG compliance, clear visual hierarchy, and intuitive user experiences.</p>
+        <button class="card-btn" onclick="showMessage('Accessibility')">Learn More</button>
+      </article>
+    </section>
+
+    <!-- Sidebar / Contact Section -->
+    <aside class="contact-form" id="contact">
+      <h2>Get in Touch</h2>
+      <form id="userForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" required placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" required placeholder="Your message..."></textarea>
+        </div>
+        <button type="submit" class="card-btn" style="width: 100%;">Send Message</button>
+      </form>
+      <p id="formFeedback" style="margin-top: 1rem; font-weight: 500;"></p>
+    </aside>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 DecodeLabs Internship Program. All rights reserved.</p>
+  </footer>
+
+  <!-- Simple JavaScript Logic -->
+  <script>
+    // Dark/Light Mode Switcher Logic
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = document.body.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', 'dark');
+      }
+    });
+
+    // Button Click Handler
+    function showMessage(topic) {
+      alert(`You clicked on: ${topic}`);
+    }
+
+    // Interactive Form Validation & Submission
+    const form = document.getElementById('userForm');
+    const feedback = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      feedback.style.color = '#2e7d32';
+      feedback.textContent = `Thank you, ${name}! Your message has been sent successfully.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>
